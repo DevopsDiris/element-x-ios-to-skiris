@@ -23,17 +23,49 @@ nonisolated protocol MentionBuilderProtocol: Sendable {
 }
 
 nonisolated extension NSAttributedString.Key {
-    static let MatrixBlockquote: NSAttributedString.Key = .init(rawValue: BlockquoteAttribute.name)
-    static let MatrixUserID: NSAttributedString.Key = .init(rawValue: UserIDAttribute.name)
-    static let MatrixUserDisplayName: NSAttributedString.Key = .init(rawValue: UserDisplayNameAttribute.name)
-    static let MatrixRoomDisplayName: NSAttributedString.Key = .init(rawValue: RoomDisplayNameAttribute.name)
-    static let MatrixRoomID: NSAttributedString.Key = .init(rawValue: RoomIDAttribute.name)
-    static let MatrixRoomAlias: NSAttributedString.Key = .init(rawValue: RoomAliasAttribute.name)
-    static let MatrixEventOnRoomID: NSAttributedString.Key = .init(rawValue: EventOnRoomIDAttribute.name)
-    static let MatrixEventOnRoomAlias: NSAttributedString.Key = .init(rawValue: EventOnRoomAliasAttribute.name)
-    static let MatrixAllUsersMention: NSAttributedString.Key = .init(rawValue: AllUsersMentionAttribute.name)
-    static let CodeBlock: NSAttributedString.Key = .init(rawValue: CodeBlockAttribute.name)
-    static let InlineCode: NSAttributedString.Key = .init(rawValue: InlineCodeAttribute.name)
+    static var MatrixBlockquote: NSAttributedString.Key {
+        .init(rawValue: BlockquoteAttribute.name)
+    }
+    
+    static var MatrixUserID: NSAttributedString.Key {
+        .init(rawValue: UserIDAttribute.name)
+    }
+    
+    static var MatrixUserDisplayName: NSAttributedString.Key {
+        .init(rawValue: UserDisplayNameAttribute.name)
+    }
+    
+    static var MatrixRoomDisplayName: NSAttributedString.Key {
+        .init(rawValue: RoomDisplayNameAttribute.name)
+    }
+    
+    static var MatrixRoomID: NSAttributedString.Key {
+        .init(rawValue: RoomIDAttribute.name)
+    }
+    
+    static var MatrixRoomAlias: NSAttributedString.Key {
+        .init(rawValue: RoomAliasAttribute.name)
+    }
+    
+    static var MatrixEventOnRoomID: NSAttributedString.Key {
+        .init(rawValue: EventOnRoomIDAttribute.name)
+    }
+    
+    static var MatrixEventOnRoomAlias: NSAttributedString.Key {
+        .init(rawValue: EventOnRoomAliasAttribute.name)
+    }
+    
+    static var MatrixAllUsersMention: NSAttributedString.Key {
+        .init(rawValue: AllUsersMentionAttribute.name)
+    }
+    
+    static var CodeBlock: NSAttributedString.Key {
+        .init(rawValue: CodeBlockAttribute.name)
+    }
+    
+    static var InlineCode: NSAttributedString.Key {
+        .init(rawValue: InlineCodeAttribute.name)
+    }
 }
 
 nonisolated struct AttributedStringBuilder: AttributedStringBuilderProtocol {

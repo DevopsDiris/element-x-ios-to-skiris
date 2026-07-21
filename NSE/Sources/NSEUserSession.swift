@@ -21,9 +21,12 @@ final nonisolated class NSEUserSession: NSEUserSessionProtocol {
     private let baseClient: Client
     private let notificationClient: NotificationClient
     private let userID: String
-    private(set) lazy var mediaProvider: MediaProviderProtocol = MediaProvider(mediaLoader: MediaLoader(client: baseClient),
-                                                                               imageCache: .onlyOnDisk,
-                                                                               homeserverReachabilityPublisher: nil)
+    var mediaProvider: MediaProviderProtocol {
+        MediaProvider(mediaLoader: MediaLoader(client: baseClient),
+                      imageCache: .onlyOnDisk,
+                      homeserverReachabilityPublisher: nil)
+    }
+    
     private let delegateHandle: TaskHandle?
     
     var mediaPreviewVisibility: MediaPreviews {

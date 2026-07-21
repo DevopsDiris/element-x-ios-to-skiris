@@ -6,77 +6,77 @@
 // Please see LICENSE files in the repository root for full details.
 //
 
-import Foundation
+@preconcurrency import Foundation
 
-enum BlockquoteAttribute: AttributedStringKey {
+enum BlockquoteAttribute: @preconcurrency AttributedStringKey {
     typealias Value = Bool
-    static let name = "MXBlockquoteAttribute"
+    nonisolated static let name = "MXBlockquoteAttribute"
 }
 
-enum UserIDAttribute: AttributedStringKey {
+enum UserIDAttribute: @preconcurrency AttributedStringKey {
     typealias Value = String
-    static let name = "MXUserIDAttribute"
+    nonisolated static let name = "MXUserIDAttribute"
 }
 
 /// This attribute is used to help the composer convert a mention into to a markdown link before sending
 /// the message. It doesn't interact mention pills, as these fetch display names live from the room.
-enum UserDisplayNameAttribute: AttributedStringKey {
+enum UserDisplayNameAttribute: @preconcurrency AttributedStringKey {
     typealias Value = String
-    static let name = "MXUserDisplayNameAttribute"
+    nonisolated static let name = "MXUserDisplayNameAttribute"
 }
 
-enum RoomDisplayNameAttribute: AttributedStringKey {
+enum RoomDisplayNameAttribute: @preconcurrency AttributedStringKey {
     typealias Value = String
-    static let name = "MXRoomDisplayNameAttribute"
+    nonisolated static let name = "MXRoomDisplayNameAttribute"
 }
 
-enum RoomIDAttribute: AttributedStringKey {
+enum RoomIDAttribute: @preconcurrency AttributedStringKey {
     typealias Value = String
-    static let name = "MXRoomIDAttribute"
+    nonisolated static let name = "MXRoomIDAttribute"
 }
 
-enum RoomAliasAttribute: AttributedStringKey {
+enum RoomAliasAttribute: @preconcurrency AttributedStringKey {
     typealias Value = String
-    static let name = "MXRoomAliasAttribute"
+    nonisolated static let name = "MXRoomAliasAttribute"
 }
 
-enum EventOnRoomIDAttribute: AttributedStringKey {
+enum EventOnRoomIDAttribute: @MainActor AttributedStringKey {
     struct Value: Hashable {
         let roomID: String
         // periphery:ignore - used via the synthesized Hashable conformance
         let eventID: String
     }
     
-    static let name = "MXEventOnRoomIDAttribute"
+    nonisolated static let name = "MXEventOnRoomIDAttribute"
 }
 
-enum EventOnRoomAliasAttribute: AttributedStringKey {
+enum EventOnRoomAliasAttribute: @MainActor AttributedStringKey {
     struct Value: Hashable {
         let alias: String
         // periphery:ignore - used via the synthesized Hashable conformance
         let eventID: String
     }
     
-    static let name = "MXEventOnRoomAliasAttribute"
+    nonisolated static let name = "MXEventOnRoomAliasAttribute"
 }
 
-enum AllUsersMentionAttribute: AttributedStringKey {
+enum AllUsersMentionAttribute: @preconcurrency AttributedStringKey {
     typealias Value = Bool
-    static let name = "MXAllUsersMentionAttribute"
+    nonisolated static let name = "MXAllUsersMentionAttribute"
 }
 
-enum CodeBlockAttribute: AttributedStringKey {
+enum CodeBlockAttribute: @preconcurrency AttributedStringKey {
     typealias Value = Bool
-    static let name = "MXCodeBlockAttribute"
+    nonisolated static let name = "MXCodeBlockAttribute"
 }
 
-enum InlineCodeAttribute: AttributedStringKey {
+enum InlineCodeAttribute: @preconcurrency AttributedStringKey {
     typealias Value = Bool
-    static let name = "MXInlineCodeAttribute"
+    nonisolated static let name = "MXInlineCodeAttribute"
 }
 
 nonisolated extension AttributeScopes {
-    struct ElementXAttributes: AttributeScope {
+    struct ElementXAttributes: @preconcurrency AttributeScope {
         let blockquote: BlockquoteAttribute
         
         let userID: UserIDAttribute
