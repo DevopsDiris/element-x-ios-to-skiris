@@ -42,6 +42,9 @@ struct AuthenticationStartLogo: View {
                                                           isOnGradient: isOnGradient))
         } else {
             appLogoImage
+                .resizable()
+                .scaledToFit()
+                .frame(width: 100, height: 100)
                 .modifier(AuthenticationBrandLogoModifier(scale: 1,
                                                           hideBrandChrome: hideBrandChrome,
                                                           isOnGradient: isOnGradient))
